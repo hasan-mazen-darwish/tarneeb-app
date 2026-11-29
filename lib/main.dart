@@ -13,11 +13,12 @@ final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 final GoRouter _router = GoRouter(
   navigatorKey: _rootNavigatorKey,
-  initialLocation: "/home",
+  initialLocation: "/",
   routes: [
     ShellRoute(
       routes: [
-        GoRoute(path: "/home", builder: (context, state) => MainScreen()),
+        GoRoute(path: "/", builder: (context, state) => MainScreen()),
+        GoRoute(path: "/test", builder: (context, state) => const Text("iiii")),
       ],
       navigatorKey: _shellNavigatorKey,
       builder: (context, state, child) => ScaffoldApp(child: child),

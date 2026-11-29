@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -6,12 +7,17 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: SafeArea(
-        top: true,
-        bottom: true,
-        left: true,
-        right: true,
-        child: ListView(children: []),
+      child: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text("صفحة اللعب اﻷساسية"),
+            onTap: () {
+              GoRouter.of(context).go("/");
+              Scaffold.of(context).closeDrawer();
+            },
+          ),
+        ],
       ),
     );
   }
