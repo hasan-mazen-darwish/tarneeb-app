@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tarneeb/screens/main_screen.dart';
 import 'package:tarneeb/theme.dart';
 import 'package:tarneeb/widgets/drawer.dart';
 
@@ -6,22 +8,40 @@ void main() {
   runApp(const MainApp());
 }
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
+final GoRouter _router = GoRouter(
+  navigatorKey: _rootNavigatorKey,
+  initialLocation: "/home",
+  routes: [
+    ShellRoute(
+      routes: [
+        GoRoute(path: "/home", builder: (context, state) => MainScreen()),
+      ],
+      navigatorKey: _shellNavigatorKey,
+      builder: (context, state, child) => ScaffoldApp(child: child),
+    ),
+  ],
+);
+
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: "تطبيق الطرنيب",
       theme: appTheme,
-      home: ScaffoldApp(),
+      routerConfig: _router,
     );
   }
 }
 
 class ScaffoldApp extends StatelessWidget {
-  const ScaffoldApp({super.key});
+  final Widget child;
+  const ScaffoldApp({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +51,7 @@ class ScaffoldApp extends StatelessWidget {
         leading: DrawerButton(),
         backgroundColor: Theme.of(context).primaryColor,
       ),
-      body: const Text("Hello world"),
+      body: child,
       drawer: AppDrawer(),
     );
   }
