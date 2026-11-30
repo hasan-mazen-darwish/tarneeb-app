@@ -5,7 +5,7 @@ import 'package:sqflite/sqflite.dart';
 
 class DatabaseService {
   static final Future<Database> _db = _open();
-  Future<Database> get database => _db;
+  static Future<Database> get database => _db;
 
   static Future<void> _schemaOfDatabase(Database db, int version) async {
     await db.execute('''
