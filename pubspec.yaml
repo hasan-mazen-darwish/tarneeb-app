@@ -10,6 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_image_compress: ^2.5.1
+  flutter_localizations:
+    sdk: flutter
   go_router: ^18.1.4
   image_picker: ^1.2.4
   material_ui: ^1.1.0

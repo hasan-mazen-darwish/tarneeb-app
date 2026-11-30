@@ -1,8 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarneeb/screens/main_screen.dart';
+import 'package:tarneeb/screens/players_screen.dart';
 import 'package:tarneeb/theme.dart';
 import 'package:tarneeb/widgets/drawer.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 
 void main() {
   runApp(const MainApp());
@@ -18,7 +21,7 @@ final GoRouter _router = GoRouter(
     ShellRoute(
       routes: [
         GoRoute(path: "/", builder: (context, state) => MainScreen()),
-        GoRoute(path: "/test", builder: (context, state) => const Text("iiii")),
+        GoRoute(path: "/players", builder: (context, state) => PlayersScreen()),
       ],
       navigatorKey: _shellNavigatorKey,
       builder: (context, state, child) => ScaffoldApp(child: child),
@@ -36,6 +39,12 @@ class MainApp extends StatelessWidget {
       title: "تطبيق الطرنيب",
       theme: appTheme,
       routerConfig: _router,
+      locale: const Locale("ar"),
+      supportedLocales: const [Locale("ar"), Locale("en")],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
     );
   }
 }
