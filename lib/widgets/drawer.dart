@@ -17,6 +17,14 @@ class AppDrawer extends StatelessWidget {
               Scaffold.of(context).closeDrawer();
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.people),
+            title: const Text("اللاعبين"),
+            onTap: () {
+              GoRouter.of(context).push("/players");
+              Scaffold.of(context).closeDrawer();
+            },
+          ),
         ],
       ),
     );
