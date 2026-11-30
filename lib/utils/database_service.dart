@@ -4,24 +4,16 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DatabaseService {
-  Future<Database>? _db;
-  Future<Database> get database => _db ??= _open();
+  static final Future<Database> _db = _open();
+  Future<Database> get database => _db;
 
-  Future<void> _schemaOfDatabase(Database db, int version) async {
+  static Future<void> _schemaOfDatabase(Database db, int version) async {
     await db.execute('''
       CREATE OR REPLACE TABLE players (
         id INT PRIMARY KEY AUTOINCREMENT,
-        player1 INT NOT NULL,
-        FOREIGN KEY(player1) REFERENCES players(id),
-        player2 INT NOT NULL,
-        FOREIGN KEY(player2) REFERENCES players(id),
-        player3 INT NOT NULL,
-        FOREIGN KEY(player3) REFERENCES players(id),
-        player4 INT NOT NULL,
-        FOREIGN KEY(player4) REFERENCES players(id),
         name TEXT NOT NULL,
-        description TEXT NULL,
-        image TEXT NULL,
+        description TEXT,
+        image BLOB,
         created_at INT NOT NULL
       );
 
@@ -39,16 +31,24 @@ class DatabaseService {
 
       CREATE OR REPLACE TABLE games (
         id INT PRIMARY KEY AUTOINCREMENT,
-        title TEXT NULL,
-        description TEXT NULL,
+        title TEXT,
+        description TEXT,
         scores_table INT NOT NULL,
         FOREIGN KEY (scores_table) REFERENCES scores(id),
-        created_at INT NOT NULL
+        created_at INT NOT NULL,
+        player1 INT NOT NULL,
+        FOREIGN KEY(player1) REFERENCES players(id),
+        player2 INT NOT NULL,
+        FOREIGN KEY(player2) REFERENCES players(id),
+        player3 INT NOT NULL,
+        FOREIGN KEY(player3) REFERENCES players(id),
+        player4 INT NOT NULL,
+        FOREIGN KEY(player4) REFERENCES players(id),
       );
     ''');
   }
 
-  Future<Database> _open() async {
+  static Future<Database> _open() async {
     final dir = await getDatabasesPath();
     try {
       await Directory(dir).create(recursive: true);
