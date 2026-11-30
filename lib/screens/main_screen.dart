@@ -15,7 +15,7 @@ class MainScreen extends StatelessWidget {
               textScaler: TextScaler.linear(1.6),
             ),
           ),
-          Divider(),
+          const Divider(),
         ],
       ),
     );
