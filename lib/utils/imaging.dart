@@ -3,14 +3,14 @@ import 'dart:typed_data';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 
-final picker = ImagePicker();
-
 Future<XFile?> getGalleryImage() async {
+  final picker = ImagePicker();
   final image = await picker.pickImage(source: ImageSource.gallery);
   return image;
 }
 
 Future<XFile?> getCameraImage() async {
+  final picker = ImagePicker();
   final image = await picker.pickImage(source: ImageSource.camera);
   return image;
 }
